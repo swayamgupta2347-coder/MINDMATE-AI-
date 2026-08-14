@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SWAYAM'S— Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        :root {
+            --purple: #6c43e5;
+            --purple-dark: #4930a8;
+            --purple-light: #eee9ff;
+            --navy: #101a35;
+            --text: #18213d;
+            --muted: #7c8298;
+            --white: #ffffff;
+            --border: #e8e8f1;
+            --bg: #f7f8fc;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #101a35, #141d38);
+            color: white;
+            padding: 25px 18px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 0 8px 25px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+        }
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #7652f0, #4e31b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #aeb4cc;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #9d87ff;
+            margin: 25px 8px 10px;
+            letter-spacing: .5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            margin: 4px 0;
+            border-radius: 9px;
+            color: #d6d9e6;
+            cursor: pointer;
+            transition: .2s;
+            font-size: 14px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: linear-gradient(90deg, #6841db, #5b38c6);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+        }
+
+        /* ================= AUTH ================= */
+
+        .auth-section {
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 20px;
+            padding-top: 8px;
+        }
+
+        .auth-form {
+            padding: 0 6px;
+        }
+
+        .input-box {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .input-box input {
+            width: 100%;
+            background: rgba(255,255,255,.03);
+            border: 1px solid #3c4560;
+            border-radius: 6px;
+            padding: 11px 12px 11px 35px;
+            color: white;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .input-box input:focus {
+            border-color: #7652f0;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 11px;
+            top: 10px;
+            color: #929ab2;
+        }
+
+        .auth-button {
+            width: 100%;
+            border: none;
+            background: linear-gradient(90deg, #7042e9, #5936cb);
+            color: white;
+            padding: 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .auth-button:hover {
+            opacity: .9;
+        }
+
+        .remember {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #9fa6bd;
+            font-size: 10px;
+            margin: 8px 0;
+        }
+
+        .remember a {
+            color: #9d87ff;
+            cursor: pointer;
+        }
+
+        .or {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 17px 0;
+            color: #747c96;
+            font-size: 11px;
+        }
+
+        .or::before,
+        .or::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #343d58;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hamburger {
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .admin {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification {
+            font-size: 22px;
+            margin-right: 15px;
+            position: relative;
+        }
+
+        .notification span {
+            position: absolute;
+            right: -7px;
+            top: -7px;
+            background: #7042e9;
+            color: white;
+            font-size: 9px;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #e8e0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+        }
+
+        .admin-text strong {
+            font-size: 13px;
+        }
+
+        .admin-text small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 360px;
+            padding: 48px 30px 40px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,.8), transparent 25%),
+                radial-gradient(circle at 80% 30%, rgba(255,255,255,.7), transparent 25%),
+                linear-gradient(135deg, #eee8ff, #faf1fa, #ddd9ff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 150px;
+            background: rgba(113,78,220,.12);
+            border-radius: 50%;
+            bottom: -70px;
+            left: 20%;
+            transform: rotate(-5deg);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            position: relative;
+            margin-top: 5px;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+        }
+
+        .hero-subtitle {
+            margin-top: 10px;
+            color: #555c78;
+            font-size: 17px;
+            position: relative;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-wrapper {
+            max-width: 780px;
+            margin: 32px auto 20px;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            height: 78px;
+            background: white;
+            border: 1px solid #e4e0ef;
+            box-shadow: 0 12px 35px rgba(72,50,130,.12);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px 8px 27px;
+        }
+
+        .search-box .search-icon {
+            font-size: 25px;
+            color: #777e98;
+            margin-right: 15px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .search-box button {
+            width: 58px;
+            height: 58px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7650ee, #5934c8);
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+        }
+
+        .suggestions {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .suggestion {
+            padding: 9px 17px;
+            background: rgba(255,255,255,.8);
+            border: 1px solid #e2dafc;
+            color: #5d3bc9;
+            border-radius: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .suggestion:hover {
+            background: #6d45df;
+            color: white;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .content {
+            padding: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.02);
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: var(--purple-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .stat-card h3 {
+            font-size: 22px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .growth {
+            color: #22a56a !important;
+            margin-top: 6px !important;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-header h3 {
+            font-size: 15px;
+        }
+
+        .view-all {
+            color: var(--purple);
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        /* ================= CHART ================= */
+
+        .chart {
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+            padding: 20px 10px 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bar {
+            flex: 1;
+            border-radius: 8px 8px 0 0;
+            background: linear-gradient(to top, #6541d8, #a793f3);
+            min-height: 30px;
+            transition: .3s;
+        }
+
+        .bar:hover {
+            opacity: .75;
+        }
+
+        .days {
+            display: flex;
+            justify-content: space-around;
+            color: #9297a9;
+            font-size: 9px;
+            padding-top: 8px;
+        }
+
+        /* ================= TOPICS ================= */
+
+        .topic {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f4;
+        }
+
+        .topic:last-child {
+            border: none;
+        }
+
+        .topic-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #f0ecff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topic-info {
+            flex: 1;
+        }
+
+        .topic-info strong {
+            font-size: 12px;
+        }
+
+        .topic-info small {
+            display: block;
+            color: var(--muted);
+            margin-top: 3px;
+            font-size: 10px;
+        }
+
+        .topic-percent {
+            color: var(--purple);
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* ================= CONVERSATIONS ================= */
+
+        .conversation {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f4;
+        }
+
+        .conversation:last-child {
+            border: none;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #eae6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .conversation-info {
+            flex: 1;
+        }
+
+        .conversation-info strong {
+            font-size: 11px;
+        }
+
+        .conversation-info small {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        /* ================= RESOURCES ================= */
+
+        .resource {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+        }
+
+        .resource-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #eeeaff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .resource strong {
+            font-size: 11px;
+        }
+
+        .resource small {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        /* ================= RESPONSE ================= */
+
+        .chat-response {
+            display: none;
+            max-width: 780px;
+            margin: 15px auto 0;
+            background: white;
+            padding: 18px 22px;
+            border-radius: 18px;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(50,40,100,.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .chat-response.show {
+            display: block;
+            animation: fadeIn .3s ease;
+        }
+
+        .response-title {
+            color: var(--purple);
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .response-text {
+            color: #555c78;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= FOOTER BANNER ================= */
+
+        .bottom-banner {
+            margin-top: 20px;
+            background: linear-gradient(100deg, #eee8ff, #f5efff);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-banner h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .bottom-banner p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .analytics-btn {
+            background: var(--purple);
+            border: none;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .chart-card {
+                grid-column: span 2;
+            }
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 230px;
+            }
+
+            .main {
+                margin-left: 230px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card {
+                grid-column: span 1;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .hero {
+                padding: 35px 15px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .search-box {
+                height: 62px;
+            }
+
+            .search-box button {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🧠</div>
+            <div>
+                <h2>Mindmate AI</h2>
+                <p>Mental & Psychological<br>Chat Bot</p>
+            </div>
+        </div>
+
+        <div class="menu-title">ADMIN DASHBOARD</div>
+
+        <div class="nav-item active">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">♙</span>
+            Users
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">💬</span>
+            Conversations
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">▥</span>
+            Analytics
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">▣</span>
+            Knowledge Base
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </div>
+
+        <div class="nav-item">
+            <span class="nav-icon">↪</span>
+            Logout
+        </div>
+
+
+        <!-- LOGIN -->
+
+        <div class="auth-section">
+
+            <div class="menu-title">ADMIN LOGIN</div>
+
+            <div class="auth-form">
+
+                <div class="input-box">
+                    <span class="input-icon">♙</span>
+                    <input type="text" placeholder="Email or Username">
+                </div>
+
+                <div class="input-box">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" placeholder="Password">
+                </div>
+
+                <div class="remember">
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a>Forgot password?</a>
+                </div>
+
+                <button class="auth-button" onclick="login()">
+                    Login
+                </button>
+
+            </div>
+
+
+            <!-- SIGN UP -->
+
+            <div class="or">OR</div>
+
+            <div class="menu-title">ADMIN SIGN UP</div>
+
+            <div class="auth-form">
+
+                <div class="input-box">
+                    <span class="input-icon">♙</span>
+                    <input type="text" placeholder="Full Name">
+                </div>
+
+                <div class="input-box">
+                    <span class="input-icon">✉</span>
+                    <input type="email" placeholder="Email">
+                </div>
+
+                <div class="input-box">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" placeholder="Password">
+                </div>
+
+                <div class="input-box">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" placeholder="Confirm Password">
+                </div>
+
+                <button class="auth-button" onclick="signup()">
+                    Sign Up
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="hamburger">☰</div>
+
+            <div class="admin">
+
+                <div class="notification">
+                    ♧
+                    <span>3</span>
+                </div>
+
+                <div class="avatar">👨🏻‍💻</div>
+
+                <div class="admin-text">
+                    <strong>Admin</strong>
+                    <small>Super Admin</small>
+                </div>
+
+                <span>⌄</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <h1>
+                Welcome to <span>Mindmate AI</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Your AI companion for mental well-being and support.
+            </p>
+
+
+            <div class="search-wrapper">
+
+                <div class="search-box">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Ask anything about your mind, feelings, or mental well-being..."
+                        onkeydown="handleEnter(event)"
+                    >
+
+                    <button onclick="askAI()">➤</button>
+
+                </div>
+
+                <div class="suggestions">
+
+                    <div class="suggestion"
+                         onclick="setQuestion('How can I manage anxiety?')">
+                        ◉ Anxiety
+                    </div>
+
+                    <div class="suggestion"
+                         onclick="setQuestion('How can I manage stress?')">
+                        ✦ Stress Management
+                    </div>
+
+                    <div class="suggestion"
+                         onclick="setQuestion('How can I improve my confidence?')">
+                        ♡ Self Confidence
+                    </div>
+
+                    <div class="suggestion"
+                         onclick="setQuestion('How can I improve my relationships?')">
+                        ♧ Relationships
+                    </div>
+
+                    <div class="suggestion"
+                         onclick="setQuestion('How can I stop overthinking?')">
+                        ◉ Overthinking
+                    </div>
+
+                </div>
+
+
+                <div id="response" class="chat-response">
+
+                    <div class="response-title">
+                        🧠 Mindmate AI
+                    </div>
+
+                    <div id="responseText" class="response-text"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DASHBOARD CONTENT ================= -->
+
+        <section class="content">
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <div>
+                        <h3>1,248</h3>
+                        <p>Total Users</p>
+                        <p class="growth">↑ 12.5% from last month</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div>
+                        <h3>3,856</h3>
+                        <p>Total Conversations</p>
+                        <p class="growth">↑ 18.7% from last month</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">☺</div>
+                    <div>
+                        <h3>92.4%</h3>
+                        <p>Positive Feedback</p>
+                        <p class="growth">↑ 8.3% from last month</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <div>
+                        <h3>4m 32s</h3>
+                        <p>Avg. Response Time</p>
+                        <p class="growth">↓ 5.2% from last month</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- CHART -->
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+                        <h3>Conversations Overview</h3>
+
+                        <select>
+                            <option>Last 30 Days</option>
+                            <option>Last 7 Days</option>
+                            <option>Last 90 Days</option>
+                        </select>
+                    </div>
+
+                    <div class="chart">
+
+                        <div class="bar" style="height:48%"></div>
+                        <div class="bar" style="height:65%"></div>
+                        <div class="bar" style="height:42%"></div>
+                        <div class="bar" style="height:75%"></div>
+                        <div class="bar" style="height:55%"></div>
+                        <div class="bar" style="height:88%"></div>
+                        <div class="bar" style="height:66%"></div>
+                        <div class="bar" style="height:82%"></div>
+                        <div class="bar" style="height:58%"></div>
+                        <div class="bar" style="height:76%"></div>
+
+                    </div>
+
+                    <div class="days">
+                        <span>May 8</span>
+                        <span>May 15</span>
+                        <span>May 22</span>
+                        <span>May 29</span>
+                        <span>Jun 5</span>
+                    </div>
+
+                </div>
+
+
+                <!-- TOP TOPICS -->
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Top Topics</h3>
+                    </div>
+
+                    <div class="topic">
+                        <div class="topic-icon">◉</div>
+                        <div class="topic-info">
+                            <strong>Anxiety</strong>
+                            <small>1,080 conversations</small>
+                        </div>
+                        <div class="topic-percent">28%</div>
+                    </div>
+
+                    <div class="topic">
+                        <div class="topic-icon">✦</div>
+                        <div class="topic-info">
+                            <strong>Stress</strong>
+                            <small>925 conversations</small>
+                        </div>
+                        <div class="topic-percent">24%</div>
+                    </div>
+
+                    <div class="topic">
+                        <div class="topic-icon">♡</div>
+                        <div class="topic-info">
+                            <strong>Relationships</strong>
+                            <small>770 conversations</small>
+                        </div>
+                        <div class="topic-percent">20%</div>
+                    </div>
+
+                    <div class="topic">
+                        <div class="topic-icon">★</div>
+                        <div class="topic-info">
+                            <strong>Self Development</strong>
+                            <small>610 conversations</small>
+                        </div>
+                        <div class="topic-percent">16%</div>
+                    </div>
+
+                    <div class="topic">
+                        <div class="topic-icon">+</div>
+                        <div class="topic-info">
+                            <strong>Other</strong>
+                            <small>460 conversations</small>
+                        </div>
+                        <div class="topic-percent">12%</div>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT CONVERSATIONS -->
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h3>Recent Conversations</h3>
+                        <span class="view-all">View All</span>
+                    </div>
+
+                    <div class="conversation">
+
+                        <div class="user-avatar">👤</div>
+
+                        <div class="conversation-info">
+                            <strong>Feeling anxious about exams</strong>
+                            <small>2 min ago</small>
+                        </div>
+
+                    </div>
+
+                    <div class="conversation">
+
+                        <div class="user-avatar">👤</div>
+
+                        <div class="conversation-info">
+                            <strong>How to overcome overthinking?</strong>
+                            <small>15 min ago</small>
+                        </div>
+
+                    </div>
+
+                    <div class="conversation">
+
+                        <div class="user-avatar">👤</div>
+
+                        <div class="conversation-info">
+                            <strong>I feel lonely sometimes</strong>
+                            <small>1 hour ago</small>
+                        </div>
+
+                    </div>
+
+                    <div class="conversation">
+
+                        <div class="user-avatar">👤</div>
+
+                        <div class="conversation-info">
+                            <strong>Motivation and confidence</strong>
+                            <small>2 hours ago</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM -->
+
+            <div class="bottom-banner">
+
+                <div>
+                    <h3>🧠 You're making a difference!</h3>
+                    <p>
+                        Your AI assistant has handled 3,856 meaningful
+                        conversations this month.
+                    </p>
+                </div>
+
+                <button class="analytics-btn">
+                    View Detailed Analytics
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function setQuestion(question) {
+            document.getElementById("chatInput").value = question;
+            askAI();
+        }
+
+
+        function handleEnter(event) {
+
+            if (event.key === "Enter") {
+                askAI();
+            }
+
+        }
+
+
+        function askAI() {
+
+            const input =
+                document.getElementById("chatInput");
+
+            const response =
+                document.getElementById("response");
+
+            const responseText =
+                document.getElementById("responseText");
+
+            const question =
+                input.value.trim();
+
+            if (!question) {
+                return;
+            }
+
+            response.classList.add("show");
+
+            responseText.innerHTML =
+                "Thanks for sharing that. I can help you explore this topic and suggest general well-being strategies. Remember that an AI assistant is not a replacement for a qualified mental-health professional. If something feels overwhelming or urgent, consider reaching out to a trusted adult or qualified professional.";
+
+        }
+
+
+        function login() {
+
+            alert(
+                "Login UI connected successfully!\
+                \nConnect this form to your authentication backend."
+            );
+
+        }
+
+
+        function signup() {
+
+            alert(
+                "Sign-up UI connected successfully!\
+                \nConnect this form to your user database."
+            );
+
+        }
+
+
+        /* Sidebar navigation */
+
+        document.querySelectorAll(".nav-item")
+            .forEach(item => {
+
+                item.addEventListener("click", function () {
+
+                    document
+                        .querySelectorAll(".nav-item")
+                        .forEach(i =>
+                            i.classList.remove("active")
+                        );
+
+                    this.classList.add("active");
+
+                });
+
+            });
+
+    </script>
+
+</body>
+</html
